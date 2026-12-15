@@ -22,7 +22,7 @@ Everything on the page comes from `const CONFIG`. Edit only that.
 - `groom`, `bride`: `title`, `name`, `familyLines` (shown verbatim, one paragraph per line). `coupleOrder` decides who comes first.
 - `invocation`: `top`, `opening`, `joiner`, `heading`, `muhuratLine` (shown in the gold box).
 - `poem`: one string per line. `poemClosing` is shown in bold below it.
-- `events`: one object per function. `start`/`end` are IST, `"YYYY-MM-DD"T"HH:MM"`. Add or remove entries freely; cards, calendar files and RSVP checkboxes all follow. `dressCode` + `dressColor` (e.g. `"#F4C430"`) show a chip; leave `""` to hide. `muhurat` is optional. `image` (optional) replaces the event's built-in illustration with any photo/Drive link. Built-in art is picked from the id/titleEn: bangdya → bangles, sangeet/mehendi → dholki, haldi → turmeric bowl, vivah/wedding → kalash, anything else → diya. `mainEventId` is the countdown target.
+- `events`: one object per function. `start`/`end` are IST, `"YYYY-MM-DD"T"HH:MM"`. Add or remove entries freely; cards, calendar files and RSVP checkboxes all follow. `dressCode` + `dressColor` (e.g. `"#F4C430"`) show a chip; leave `""` to hide. `muhurat` is optional. `image` (optional) replaces the event's built-in illustration with any photo/Drive link. Built-in scene (people illustration) is picked from the id/titleEn: bangdya → women with bangles, sangeet/mehendi → dancer and dholki, haldi → bride with haldi, vivah/wedding → couple with mundavalya and garlands, anything else → diya. `mapQuery` sets what each card's small map shows: a place Google can find ("Naur, Shrirampur, Maharashtra") or exact `"lat,lng"`. Tapping the map opens `mapsUrl`. For an exact pin, open the venue in Google Maps, long-press it, copy the coordinates and paste them into `mapQuery`. `mainEventId` is the countdown target.
 - `family`: groups in display order. `style`: `"memorial"` (diya), `"blessing"` (lotus), `"kids"` (chips), or omit for a plain list. Every name is always shown. Couple entries ("सौ. … श्री. …") are laid out on one line with space between, like a printed patrika. `closing` is optional. Add a name by adding a string to `items`.
 - `gallery`: see below.
 - `rsvp.contacts`: `whatsapp` = `91` + 10 digits, no `+` or spaces. `googleFormUrl` adds a second RSVP button. `deadline`: `"YYYY-MM-DD"` or `""`.
@@ -47,7 +47,7 @@ Every `src` accepts any of:
 
 Google Drive: right-click the file → Share → General access **Anyone with the link → Viewer**, then Copy link. Drive images load through `lh3.googleusercontent.com` (fallback: Drive thumbnail endpoint).
 
-- Hero: `gallery.hero.src` (portrait). Empty shows the Ganpati artwork in the arch.
+- Hero: `gallery.hero.src` (portrait). Empty shows Ganpati in the arch: `gallery.ganesh.src` empty draws the built-in gold Ganpati; set it to an image (e.g. `photos/ganesh.png`, URL or Drive link) to use that instead. A licensed golden Dagdusheth idol photo option is in the CONFIG comment (keep its `credit`, shown in the footer).
 - `gallery.heroSlides`: more portraits that crossfade every 5 s behind the names.
 - `gallery.story`: timeline items `{ src, caption, date }`. Empty hides it.
 - `gallery.photos`: `{ src, alt, caption, orientation }`, orientation `"portrait"`, `"landscape"` or `"square"` (reserves space, prevents jumping). Remove an entry to remove a photo. A photo that fails to load is hidden quietly.
@@ -87,3 +87,9 @@ That rebuilds the portfolio and pushes `out/` (including `amol-shital/`) to the 
 ## Fonts
 
 Amita (couple names), Rozha One (headings), Laila (Marathi text), Poppins (English UI and numbers), all from Google Fonts. Avoid Martel/Eczar/Yatra One for Marathi text: they break र्य/र्थ (reph) in Marathi.
+
+## Calendar page, venue map, Ganpati (latest layout)
+
+- Events show as one Kalnirnay-style calendar page. Tapping a row offers Google Calendar or an .ics file; the "Add to calendar" button on the venue map picks Apple Calendar (.ics) on iPhone/Mac and Google Calendar on Android (reminders 10 days, 1 day and 2 hours before). Events with the same `group`, listed one after another, share one block and one venue line (`bangdya` + `sangeet` use `group: "ghar"`). `calendarNote` is the text at the right of the red header (`पौष · शके १९४८`).
+- `venueMap.image` is a fixed map picture (`photos/venue-map.webp`, from OpenStreetMap). The pin sits at the centre of the picture, and tapping the map opens `mapsUrl`. To redo it for exact coordinates, ask Claude to regenerate it from `lat,lng`. Set `image: ""` to use a live Google map instead.
+- `gallery.ganesh.src` is the Ganpati photo in the arch (`photos/ganesh.webp`, cropped from the Dagdusheth trust website's home banner, with the green leaves). Set `src: ""` to use the built-in drawn Ganpati.
