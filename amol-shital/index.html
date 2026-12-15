@@ -164,7 +164,18 @@ const CONFIG = {
     //   credit: "Ganpati photo: Annni07, CC BY-SA 4.0, Wikimedia Commons", creditUrl: "https://commons.wikimedia.org/wiki/File:Shreemant_Dagdusheth_Halwai_Ganpati,_Pune.jpg"
     ganesh: { src: "photos/ganesh.webp", credit: "Ganpati photo: Shrimant Dagdusheth Halwai Sarvajanik Ganpati Trust, Pune", creditUrl: "https://www.dagdushethganpati.com/" },
     heroSlides: [],  // optional, e.g. ["photos/hero-2.webp", "https://drive.google.com/file/d/<ID>/view"]
-    story: [],       // optional timeline, e.g. { src: "photos/s01.webp", caption: "साखरपुडा", date: "२०२६" }
+    // swipe-card stack, in this order; caption and date are written on the photo (both optional).
+    // pos moves the crop focus for wide photos, e.g. "70% 50%" keeps the right side in view.
+    story: [
+      { src: "photos/s-fixed.webp", caption: "लग्न ठरलं", date: "एप्रिल 2026" },
+      { src: "photos/s-engagement.webp", caption: "साखरपुडा", date: "10 मे 2026" },
+      { src: "photos/pw1.webp", pos: "46% 50%" },
+      { src: "photos/pw2.webp", pos: "50% 50%" },
+      { src: "photos/pw3.webp" },
+      { src: "photos/pw4.webp", pos: "48% 50%" },
+      { src: "photos/pw5.webp", pos: "36% 50%" },
+      { src: "photos/pw6.webp", pos: "68% 50%" }
+    ],
     photos: [        // main gallery, 8–20 photos; empty hides the gallery
       // { src: "photos/p01.webp", alt: "अमोल आणि शितल", caption: "", orientation: "portrait" },
       // { src: "https://drive.google.com/file/d/<ID>/view?usp=sharing", alt: "अमोल आणि शितल", caption: "", orientation: "landscape" }
@@ -187,7 +198,7 @@ const CONFIG = {
     pageUrl: "https://amoldesai03.github.io/amol-shital/",
     ogImage: "https://amoldesai03.github.io/amol-shital/photos/og-v2.jpg"
   },
-  music: { url: "", enabledByDefault: false } // optional shehnai/sanai MP3; never autoplays
+  music: { url: "music/mangalashtak.mp3", enabledByDefault: true } // starts when the envelope is opened; the 🎵 button turns it off
 };
 </script>
 <style>
@@ -770,6 +781,68 @@ footer .pray{margin:0}
 @keyframes bob{50%{transform:translateY(-3px)}}
 @keyframes bqSway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
 @media (prefers-reduced-motion:reduce){.bq-in,.kids.bq-l .bl{animation:none}.kids.bq-l li{opacity:1;transform:translate(-50%,-50%)!important}}
+
+/* v7: story timeline */
+.story{margin:6px 0 10px;padding-left:0}
+.story-line{left:22px;margin-left:0}
+.tli{position:relative;padding:0 0 30px 48px;opacity:0;transform:translateY(30px);transition:opacity .8s var(--ease),transform .9s var(--ease)}
+.tli.in{opacity:1;transform:none}
+.tl-dot{position:absolute;left:12px;top:18px;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3b0,var(--turmeric) 45%,var(--marigold));box-shadow:0 0 0 4px var(--paper),0 0 0 5.5px var(--gold);z-index:1}
+.tli.in .tl-dot{animation:dotPop .6s cubic-bezier(.34,1.56,.64,1) .2s both}
+@keyframes dotPop{from{transform:scale(0)}to{transform:scale(1)}}
+.tl-card{position:relative;background:#fff;border-radius:16px;padding:10px 10px 14px;box-shadow:0 10px 26px #6b0f1a26,0 0 0 1px #c9a22755;transform:rotate(-1.2deg)}
+.tli.r .tl-card{transform:rotate(1.2deg)}
+.tl-ph{border-radius:10px;overflow:hidden;background:#f2e3bd;aspect-ratio:4/5}
+.tl-ph img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%;transform:scale(1.08);transition:transform 1.6s var(--ease)}
+.tli.in .tl-ph img{transform:none}
+.tl-cap{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 4px 0}
+.tl-cap b{font-family:var(--f-head);font-weight:400;font-size:22px;color:var(--maroon)}
+.tl-date{order:2;flex:none;font-family:var(--f-mr);font-weight:600;font-size:13px;color:var(--maroon-d);background:linear-gradient(#ffe9a3,#e2b33c);border-radius:999px;padding:3px 12px}
+.tli.pw{padding-bottom:6px}
+.tli.pw .tl-dot{top:50%;margin-top:-11px}
+
+/* v7: prewedding slideshow */
+.pws{position:relative;border-radius:18px;overflow:hidden;background:#1d0a0d;box-shadow:0 12px 30px #6b0f1a33,0 0 0 1.5px var(--gold)}
+.pws-stage{position:relative;aspect-ratio:4/3}
+.pws-s{position:absolute;inset:0;margin:0;opacity:0;transition:opacity 1.3s ease;overflow:hidden}
+.pws-s.on{opacity:1;z-index:2}
+.pws-s.off{z-index:1}
+.pws-bg{position:absolute;inset:-8%;width:116%;height:116%;object-fit:cover;filter:blur(18px) brightness(.55) saturate(1.2)}
+.pws-fg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .6s}
+.pws-s.ok .pws-fg{opacity:1}
+.pws-s.on .pws-fg{animation:kenb 5.6s ease-out forwards}
+@keyframes kenb{from{transform:scale(1.12)}to{transform:scale(1)}}
+.pws::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;box-shadow:inset 0 0 0 6px #ffffff14,inset 0 -60px 50px -30px #0008}
+.pws-dots{position:absolute;left:0;right:0;bottom:12px;z-index:4;display:flex;justify-content:center;gap:7px}
+.pws-dots button{width:8px;height:8px;border-radius:999px;border:0;padding:0;background:#ffffff80;transition:width .35s var(--ease),background .35s}
+.pws-dots button.on{width:24px;background:var(--turmeric)}
+@media(min-width:600px){.pws-stage{aspect-ratio:3/2}.tl-ph{aspect-ratio:3/4}}
+@media (prefers-reduced-motion:reduce){.tli{opacity:1;transform:none}.pws-s.on .pws-fg,.tl-ph img{animation:none;transform:none}}
+
+/* v8: story card deck */
+.story-line{display:none}
+.deck{position:relative;max-width:340px;margin:8px auto 4px;padding-bottom:4px;user-select:none;-webkit-user-select:none}
+.dk-stage{position:relative;aspect-ratio:4/5;touch-action:pan-y}
+.dk-c{position:absolute;inset:0;margin:0;border-radius:20px;overflow:hidden;background:linear-gradient(110deg,#f4e6c3 30%,#fbf1d8 50%,#f4e6c3 70%);box-shadow:0 14px 30px #3f071033,0 0 0 1.5px #c9a227aa;transition:transform .4s var(--ease),opacity .4s;cursor:grab;will-change:transform}
+.dk-c.top:active{cursor:grabbing}
+.dk-c img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s;pointer-events:none}
+.dk-c.ok img{opacity:1}
+.dk-c::after{content:"";position:absolute;inset:0;border-radius:20px;box-shadow:inset 0 0 0 5px #ffffff2a;pointer-events:none}
+.dk-cap{position:absolute;inset:auto 0 0;padding:70px 18px 18px;background:linear-gradient(transparent,#2a0509cc 55%,#2a0509ee);color:#fff;text-align:left}
+.dk-cap b{display:block;font-family:var(--f-head);font-weight:400;font-size:30px;line-height:1.2;color:var(--turmeric);text-shadow:0 2px 8px #0008}
+.dk-date{display:inline-block;margin-bottom:6px;font-family:var(--f-mr);font-weight:600;font-size:13px;color:var(--maroon-d);background:linear-gradient(#ffe9a3,#e2b33c);border-radius:999px;padding:2px 12px}
+.dk-c[data-lean=r]{box-shadow:0 14px 30px #3f071033,0 0 0 3px var(--turmeric)}
+.dk-c[data-lean=l]{box-shadow:0 14px 30px #3f071033,0 0 0 3px #e8850c}
+#gallery .gal{background:none;padding:0}
+.deck{margin-bottom:24px}
+.dk-bar{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:30px}
+.dk-b{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--gold);background:#fff;color:var(--maroon);font-size:28px;line-height:1;display:grid;place-items:center;padding:0 0 3px;box-shadow:0 4px 10px #6b0f1a22;cursor:pointer}
+.dk-b:active{transform:scale(.92)}
+.dk-n{min-width:56px;text-align:center;font-family:var(--f-ui);font-size:13px;color:var(--muted);letter-spacing:.08em}
+.dk-hint{position:absolute;left:50%;top:42%;z-index:50;transform:translateX(-50%);display:flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;background:#2a0509b3;color:#fff;font-family:var(--f-ui);font-size:13px;pointer-events:none;animation:hintSwipe 2.4s ease-in-out infinite}
+.dk-hint i{font-style:normal;font-size:18px}
+@keyframes hintSwipe{0%,100%{transform:translateX(-50%)}30%{transform:translateX(calc(-50% + 34px))}60%{transform:translateX(calc(-50% - 34px))}}
+@media (prefers-reduced-motion:reduce){.dk-hint{animation:none}}
 </style>
 </head>
 <body class="locked">
@@ -1404,6 +1477,72 @@ function closeMenus() { document.querySelectorAll(".cal.open").forEach((c) => { 
 document.addEventListener("click", closeMenus);
 
 /* ───────── E. gallery ───────── */
+// Story cards stacked like a deck: drag or swipe the top card sideways and it flies off and goes to the back.
+function storyDeck(items) {
+  const cards = items.map((s, i) => {
+    const img = el("img", { alt: s.caption || `${coupleStr()} ${i + 1}`, decoding: "async", draggable: "false", style: s.pos ? `object-position:${s.pos}` : null });
+    const cap = (s.caption || s.date) && el("div", { class: "dk-cap" }, s.date && el("span", { class: "dk-date", text: toMr(s.date) }), s.caption && el("b", { text: s.caption }));
+    const c = el("figure", { class: "dk-c" }, img, cap);
+    c.load = () => { if (c.loaded) return; c.loaded = true; loadInto(img, imgCandidates(s.src, 1000)).then(() => c.classList.add("ok"), () => {}); };
+    return c;
+  });
+  const stage = el("div", { class: "dk-stage" }, cards);
+  const hint = el("div", { class: "dk-hint", "aria-hidden": "true" }, el("i", { text: "👆" }), "Swipe");
+  const box = el("div", { class: "deck", tabindex: "0", "aria-label": "फोटो — swipe" }, stage, hint);
+  let order = cards.map((_, i) => i), busy = false;
+  const layout = () => {
+    order.forEach((ci, k) => {
+      const c = cards[ci];
+      c.style.zIndex = String(cards.length - k);
+      c.style.transform = k < 3 ? `translateY(${k * 14}px) scale(${1 - k * 0.05}) rotate(${k ? (k % 2 ? 3 : -3) : 0}deg)` : "translateY(28px) scale(.9)";
+      c.style.opacity = k < 3 ? "1" : "0";
+      c.classList.toggle("top", k === 0);
+      if (k < 3) c.load();
+    });
+  };
+  const fling = (dir) => {
+    if (busy) return; busy = true; if (dir !== 1 || drag) hint.remove(); setTimeout(() => hint.remove(), 3000);
+    const c = cards[order[0]];
+    c.style.transition = "transform .45s cubic-bezier(.4,.1,.6,1), opacity .45s";
+    c.style.transform = `translateX(${dir * 130}%) rotate(${dir * 24}deg)`;
+    c.style.opacity = "0";
+    setTimeout(() => { order.push(order.shift()); c.style.transition = "none"; layout(); requestAnimationFrame(() => { c.style.transition = ""; busy = false; }); }, 430);
+  };
+  const back = () => {
+    if (busy) return; busy = true; hint.remove();
+    order.unshift(order.pop());
+    const c = cards[order[0]];
+    c.style.transition = "none"; c.style.transform = "translateX(-130%) rotate(-24deg)"; c.style.opacity = "0"; c.style.zIndex = String(cards.length + 1);
+    c.load();
+    requestAnimationFrame(() => requestAnimationFrame(() => { c.style.transition = ""; layout(); setTimeout(() => { busy = false; }, 420); }));
+  };
+  // Auto-advance every 2 s while on screen; a manual swipe restarts the wait.
+  let timer = 0, visible = false;
+  const restart = () => { clearInterval(timer); if (visible && !RM) timer = setInterval(() => { if (!drag) fling(1); }, 2000); };
+  if ("IntersectionObserver" in window) new IntersectionObserver((ents) => { visible = ents[0].isIntersecting; restart(); }, { threshold: 0.4 }).observe(box);
+  let x0 = 0, y0 = 0, dx = 0, drag = false, axis = "";
+  stage.addEventListener("pointerdown", (e) => { if (busy) return; drag = true; axis = ""; x0 = e.clientX; y0 = e.clientY; dx = 0; cards[order[0]].style.transition = "none"; });
+  stage.addEventListener("pointermove", (e) => {
+    if (!drag) return;
+    const mx = e.clientX - x0, my = e.clientY - y0;
+    if (!axis && Math.abs(mx) + Math.abs(my) > 8) { axis = Math.abs(mx) > Math.abs(my) ? "x" : "y"; if (axis === "x") stage.setPointerCapture(e.pointerId); }
+    if (axis !== "x") return;
+    dx = mx;
+    const c = cards[order[0]];
+    c.style.transform = `translateX(${dx}px) rotate(${dx / 14}deg)`;
+    c.dataset.lean = dx > 30 ? "r" : dx < -30 ? "l" : "";
+  });
+  const end = () => {
+    if (!drag) return; drag = false;
+    const c = cards[order[0]]; c.style.transition = ""; c.dataset.lean = "";
+    if (axis === "x" && Math.abs(dx) > 80) fling(dx > 0 ? 1 : -1); else layout();
+    restart();
+  };
+  stage.addEventListener("pointerup", end); stage.addEventListener("pointercancel", end);
+  box.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") fling(1); if (e.key === "ArrowLeft") back(); restart(); });
+  layout();
+  return box;
+}
 let photos = [];
 function renderGallery() {
   const G = C.gallery || {};
@@ -1416,26 +1555,7 @@ function renderGallery() {
 
   if (story.length) {
     $("#story").hidden = false;
-    const box = $("#storyItems");
-    story.forEach((s) => {
-      const img = el("img", { alt: s.caption || coupleStr(), loading: "lazy", decoding: "async", width: 600, height: 800 });
-      const it = el("div", { class: "st" }, el("div", { class: "st-img" }, img), el("div", { class: "st-cap" }, s.caption && el("b", { text: s.caption }), s.date && el("span", { text: toMr(s.date) })));
-      box.append(it);
-      lazy(it, () => loadInto(img, imgCandidates(s.src, 800)).catch(() => it.remove()));
-      reveal(it);
-    });
-    if (!RM) {
-      const line = $("#storyLine"), wrap = $("#story");
-      let q = false;
-      const draw = () => {
-        q = false;
-        const r = wrap.getBoundingClientRect(), vh = innerHeight;
-        const p = Math.min(1, Math.max(0, (vh * 0.75 - r.top) / r.height));
-        line.style.strokeDashoffset = String(1 - p);
-      };
-      addEventListener("scroll", () => { if (!q) { q = true; requestAnimationFrame(draw); } }, { passive: true });
-      draw();
-    }
+    $("#storyItems").append(storyDeck(story));
   }
 
   if (photos.length) {
