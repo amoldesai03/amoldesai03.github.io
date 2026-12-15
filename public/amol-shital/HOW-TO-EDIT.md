@@ -7,8 +7,8 @@ Live at https://amoldesai03.github.io/amol-shital/
 ```
 amol-shital/
   index.html      everything (CSS + JS inline)
-  photos/         og.jpg (share preview) + your photos
-    og.jpg        1200×630 share image
+  photos/         og-v2.jpg (share preview) + your photos
+    og-v2.jpg     1200×630 share image (new name so WhatsApp fetches it fresh)
     hero.webp     portrait photo for the arch frame (optional)
     p01.webp      full-size gallery photo (~1600px long side)
     p01-800.webp  optional 800px thumbnail of p01.webp
