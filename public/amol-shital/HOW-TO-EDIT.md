@@ -18,11 +18,12 @@ amol-shital/
 
 Everything on the page comes from `const CONFIG`. Edit only that.
 
+- `digits`: `"en"` shows dates, times, countdown and phone numbers in English (default); `"mr"` switches them to Marathi digits and Marathi dates.
 - `groom`, `bride`: `title`, `name`, `familyLines` (shown verbatim, one paragraph per line). `coupleOrder` decides who comes first.
 - `invocation`: `top`, `opening`, `joiner`, `heading`, `muhuratLine` (shown in the gold box).
 - `poem`: one string per line. `poemClosing` is shown in bold below it.
-- `events`: one object per function. `start`/`end` are IST, `"YYYY-MM-DD"T"HH:MM"`. Add or remove entries freely; cards, calendar files and RSVP checkboxes all follow. `dressCode` + `dressColor` (e.g. `"#F4C430"`) show a chip; leave `""` to hide. `muhurat` is optional. `mainEventId` is the countdown target.
-- `family`: groups in display order. `style`: `"memorial"` (diya, always open), `"blessing"` (Om, always open), `"kids"` (chips), or omit for a list that shows 4 names plus a "सर्व नावे पहा" toggle. `closing` is optional. Add a name by adding a string to `items`.
+- `events`: one object per function. `start`/`end` are IST, `"YYYY-MM-DD"T"HH:MM"`. Add or remove entries freely; cards, calendar files and RSVP checkboxes all follow. `dressCode` + `dressColor` (e.g. `"#F4C430"`) show a chip; leave `""` to hide. `muhurat` is optional. `image` (optional) replaces the event's built-in illustration with any photo/Drive link. Built-in art is picked from the id/titleEn: bangdya → bangles, sangeet/mehendi → dholki, haldi → turmeric bowl, vivah/wedding → kalash, anything else → diya. `mainEventId` is the countdown target.
+- `family`: groups in display order. `style`: `"memorial"` (diya), `"blessing"` (lotus), `"kids"` (chips), or omit for a plain list. Every name is always shown. Couple entries ("सौ. … श्री. …") are laid out on one line with space between, like a printed patrika. `closing` is optional. Add a name by adding a string to `items`.
 - `gallery`: see below.
 - `rsvp.contacts`: `whatsapp` = `91` + 10 digits, no `+` or spaces. `googleFormUrl` adds a second RSVP button. `deadline`: `"YYYY-MM-DD"` or `""`.
 - `notes`: extra footer lines.
@@ -46,7 +47,7 @@ Every `src` accepts any of:
 
 Google Drive: right-click the file → Share → General access **Anyone with the link → Viewer**, then Copy link. Drive images load through `lh3.googleusercontent.com` (fallback: Drive thumbnail endpoint).
 
-- Hero: `gallery.hero.src` (portrait). Empty shows the अ ❤ शि monogram.
+- Hero: `gallery.hero.src` (portrait). Empty shows the Ganpati artwork in the arch.
 - `gallery.heroSlides`: more portraits that crossfade every 5 s behind the names.
 - `gallery.story`: timeline items `{ src, caption, date }`. Empty hides it.
 - `gallery.photos`: `{ src, alt, caption, orientation }`, orientation `"portrait"`, `"landscape"` or `"square"` (reserves space, prevents jumping). Remove an entry to remove a photo. A photo that fails to load is hidden quietly.
@@ -70,7 +71,8 @@ The envelope shows "राहुल दादा, आपणांस सस्�
 - **Android (Chrome)**: open an event → 📅 → Google Calendar opens a pre-filled event at the right IST time. "Apple / Outlook (.ics)" downloads a file; tap it to import.
 - **iPhone (Safari)**: the .ics option shows the "Add All" calendar sheet. Google Calendar opens in the browser or the app.
 - Inside WhatsApp/Instagram's built-in browser, downloads are often blocked: the page shows a hint to use ⋮ → Open in Chrome/Safari. The Google Calendar option still works there.
-- "सर्व कार्यक्रम कॅलेंडरमध्ये जोडा" downloads one .ics with every event, each with reminders 1 day and 2 hours before.
+- Every .ics event carries reminders 10 days, 1 day and 2 hours before. Google Calendar links can't carry reminders; they use the guest's default notification.
+- "Add all events to calendar" downloads one .ics with every event.
 
 ## Publishing changes
 
@@ -81,3 +83,7 @@ npm run deploy
 ```
 
 That rebuilds the portfolio and pushes `out/` (including `amol-shital/`) to the `gh-pages` branch.
+
+## Fonts
+
+Amita (couple names), Rozha One (headings), Laila (Marathi text), Poppins (English UI and numbers), all from Google Fonts. Avoid Martel/Eczar/Yatra One for Marathi text: they break र्य/र्थ (reph) in Marathi.
