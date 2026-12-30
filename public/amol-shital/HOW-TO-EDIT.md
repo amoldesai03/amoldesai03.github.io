@@ -7,8 +7,8 @@ Live at https://amoldesai03.github.io/amol-shital/
 ```
 amol-shital/
   index.html      everything (CSS + JS inline)
-  photos/         og-v2.jpg (share preview) + your photos
-    og-v2.jpg     1200×630 share image (new name so WhatsApp fetches it fresh)
+  photos/         og-v3.jpg (share preview) + your photos
+    og-v3.jpg     1200×630 share image (new name so WhatsApp fetches it fresh)
     hero.webp     portrait photo for the arch frame (optional)
     p01.webp      full-size gallery photo (~1600px long side)
     p01-800.webp  optional 800px thumbnail of p01.webp
@@ -33,6 +33,12 @@ Everything on the page comes from `const CONFIG`. Edit only that.
 A red **⚠ पत्रिका अपूर्ण** banner lists anything invalid (`[` placeholders, bad dates, end before start, unknown `mainEventId`, wrong WhatsApp numbers).
 
 Also edit by hand in `<head>` (crawlers don't run JS): `og:url`, `og:image`, `twitter:image`, and the title/description lines if the date or venue changes.
+
+## Languages
+
+The page opens in Marathi. `?lang=en` opens it in English, and the picker at the top right switches between the two (the link in the address bar follows, and `?g=` is kept).
+
+English text lives in `const EN`, right below `CONFIG`: each key is the exact Marathi string, each value its English version. When you change or add a Marathi string (including the wedding time in `muhuratLine` and `muhurat`), update its `EN` entry too; a string without one shows in Marathi on the English page.
 
 ## Photos and videos
 
@@ -91,5 +97,5 @@ Amita (couple names), Rozha One (headings), Laila (Marathi text), Poppins (Engli
 ## Calendar page, venue map, Ganpati (latest layout)
 
 - Events show as one Kalnirnay-style calendar page. Tapping a row offers Google Calendar or an .ics file; the "Add to calendar" button on the venue map picks Apple Calendar (.ics) on iPhone/Mac and Google Calendar on Android (reminders 10 days, 1 day and 2 hours before). Events with the same `group`, listed one after another, share one block and one venue line (`bangdya` + `sangeet` use `group: "ghar"`). `calendarNote` is the text at the right of the red header (`पौष · शके १९४८`).
-- `venueMap.image` is a fixed map picture (`photos/venue-map.webp`, from OpenStreetMap). The pin sits at the centre of the picture, and tapping the map opens `mapsUrl`. To redo it for exact coordinates, ask Claude to regenerate it from `lat,lng`. Set `image: ""` to use a live Google map instead.
+- `venueMap.image` is a fixed map picture (`photos/venue-map.webp`, from OpenStreetMap). The pin sits at the centre of the picture, and tapping the map opens `mapsUrl`. To redo it for exact coordinates, regenerate it from `lat,lng`. Set `image: ""` to use a live Google map instead.
 - `gallery.ganesh.src` is the Ganpati photo in the arch (`photos/ganesh.webp`, your own Ganpati photo with the bell and front flowers removed, cropped 3:4 at 750×1000; bump `?v=` after replacing it so phones refetch). Set `src: ""` to use the built-in drawn Ganpati.
